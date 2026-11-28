@@ -5,6 +5,9 @@ vanhojen versioiden päätöksiä), **[korjaus]** = virheen korjaus.
 
 ---
 
+## 28.11.2026 – raportti: kaikki kaupat yhdessä taulukossa
+- [infra] Raportin alkuun "Viimeisimmät kaupat": kaikkien bottien 25 viimeisintä kauppaa, uusin ylimpänä. Suora linkki: https://majuriworks.github.io/Sijoitusbotti/#kaupat
+
 ## 27.11.2026 – v4: Lyhyt ostaa myös kalliin osakkeen
 - **[v4]** Lyhyt v4 ajetaan rinnalle leikkikaupan alusta. Ainoa ero v3:een: jos paras ehdokas on niin kallis, ettei puolikas raha riitä yhteenkään osakkeeseen, raha keskitetään siihen, kunhan osto kannattaa kulujen jälkeen. *Syy: Lyhyt v3 jätti Genmabin (osake noin 518 €, odotettu tuotto +7 %) ostamatta 24.–26.11. Uudelleenajossa Lyhyt v4 olisi ostanut sen 25.11.* Pitkä ja Yhdistelmä v4 olisivat samat kuin v3, joten niitä ei ajeta.
 - [infra] Guardianin uutissyöte poistettu, koska se estää GitHubin palvelimet (403).

@@ -258,6 +258,22 @@ def html_raportti(otsikko: str, tila: str, botit: list[dict], vertailu: pd.Serie
         else:
             osat.append('<p class="tyhja">Ei kauppoja – botit pitävät nykyiset omistuksensa.</p>')
 
+    # -- kaikkien bottien viimeisimmät kaupat yhdessä taulukossa (suora linkki: #kaupat)
+    if tila == "leikkikauppa":
+        kaikki = [(k, b["nimi"].capitalize()) for b in botit for k in b["salkku"].kaupat]
+        kaikki.sort(key=lambda x: x[0].paiva, reverse=True)
+        osat.append('<h2 id="kaupat">Viimeisimmät kaupat</h2>')
+        if kaikki:
+            rivit = [[k.paiva, nimi, f'<b class="{"osta" if k.suunta == "OSTA" else "myy"}">{k.suunta}</b>',
+                      f"<b>{k.ticker}</b>", str(k.kpl), f"{k.hinta:.2f} €",
+                      (f"{k.voitto:+.0f} €" if k.voitto is not None else ""), html.escape(k.syy[:160])]
+                     for k, nimi in kaikki[:25]]
+            osat.append('<p class="selite">Kaikkien bottien 25 viimeisintä toteutunutta kauppaa, uusin ylimpänä. '
+                        'Tulos = myynnin voitto tai tappio kulujen jälkeen.</p>')
+            osat.append(_taulukko(rivit, ["Päivä", "Botti", "Suunta", "Osake", "Kpl", "Hinta", "Tulos", "Syy"], "pieni"))
+        else:
+            osat.append('<p class="tyhja">Ei vielä toteutuneita kauppoja.</p>')
+
     # -- tietopohja: maailma, uutiset, perustelut
     if tila == "leikkikauppa" and sig is not None:
         osat.append(_tietopohjahtml(sig, viimeisin, paatokset or [], lahdetila or {}))
@@ -312,7 +328,8 @@ def html_raportti(otsikko: str, tila: str, botit: list[dict], vertailu: pd.Serie
     luotu = datetime.now().strftime("%d.%m.%Y %H:%M")
     return SIVU.format(otsikko=html.escape(otsikko), paiva=viimeisin.strftime("%d.%m.%Y"),
                        luotu=luotu, sisalto="\n".join(osat), tila=tila,
-                       linkit=(' · <a href="arkisto/">Raporttiarkisto</a> · <a href="historiatesti.html">Historiatesti</a>'
+                       linkit=(' · <a href="#kaupat">Viimeisimmät kaupat</a> · <a href="arkisto/">Raporttiarkisto</a>'
+                               ' · <a href="historiatesti.html">Historiatesti</a>'
                                if tila == "leikkikauppa" else ""),
                        v=VARIT, vt=VARIT_TUMMA)
 
