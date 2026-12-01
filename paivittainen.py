@@ -125,6 +125,12 @@ def aamutarkistus(tila: dict, sig: Signaalit, paiva, cfg: dict | None = None, pa
             s.odottavat = [o for o in s.odottavat if not (o.suunta == "OSTA" and o.ticker in perutut)]
             huomiot.append(f"Aamutarkistus {klo} [{osa}]: perutaan osto {', '.join(perutut)} – kielteinen uutinen yöllä")
         tila["botit"][osa] = s.to_dict()
+    # Ilmoitus uusimman version kriisimittarilla (v1:n mittari reagoi pelkkään uutismäärän kasvuun)
+    if versiosig:
+        uusin = max(versiosig, key=lambda v: int(v.lstrip("v")) if v.lstrip("v").isdigit() else 0)
+        msig = versiosig[uusin]
+        if paiva in msig.kriisitaso.index:
+            sig, kriisi = msig, msig.kriisissa(paiva)
     if kriisi:
         huomiot.append(f"Aamutarkistus {klo}: KRIISITILA – vakavia maailmanuutisia {sig.kriisitaso.loc[paiva]:.1f}x "
                        "tavallista. Suoraan osuvat myydään, uudet ostot vain kestävimpiin osakkeisiin.")
