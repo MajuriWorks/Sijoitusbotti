@@ -5,6 +5,11 @@ vanhojen versioiden päätöksiä), **[korjaus]** = virheen korjaus.
 
 ---
 
+## 1.12.2026 – korjaus: ilta-ajo 30.11. epäonnistui
+- [korjaus] Yahoo ei palauttanut dollarin vaihtokurssia (hetkellinen virhe "database is locked"), joten kaikki 504 USA:n osaketta putosivat pois ja ajo keskeytyi turvasäännön takia (kursseja alle puolelle). Vaihtokurssit haetaan nyt yksitellen ja epäonnistuessa uudelleen.
+- [korjaus] Yahoo jättää eurooppalaisten osakkeiden edellisen päivän hinnat aamulla tyhjiksi. Jos viimeiseltä päivältä puuttuu kurssi yli puolelta Euroopan osakkeista, päivä jätetään odottamaan, ettei sitä käsitellä vanhoilla kursseilla. Ilta-ajoissa hinnat ovat olleet oikein (tarkistettu arkistosta).
+- 30.11. käsitellään 1.12. ilta-ajossa, eikä mitään jää väliin.
+
 ## 28.11.2026 – raportti: kaikki kaupat yhdessä taulukossa
 - [infra] Raportin alkuun "Viimeisimmät kaupat": kaikkien bottien 25 viimeisintä kauppaa, uusin ylimpänä. Suora linkki: https://majuriworks.github.io/Sijoitusbotti/#kaupat
 
