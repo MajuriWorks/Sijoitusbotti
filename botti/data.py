@@ -97,7 +97,7 @@ def _poista_rikkinainen_alku(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-def _lataa_yahoo(tickerit: list[str], alku: str, cache_dir: Path) -> dict[str, pd.DataFrame]:
+def _lataa_yahoo(tickerit: list[str], alku: str, cache_dir: Path, saikeet: bool = True) -> dict[str, pd.DataFrame]:
     """Hakee usean tunnuksen datan. Käyttää välimuistia, hakee puuttuvat erissä."""
     cache_dir.mkdir(parents=True, exist_ok=True)
     tulos, haettavat = {}, []
@@ -120,7 +120,7 @@ def _lataa_yahoo(tickerit: list[str], alku: str, cache_dir: Path) -> dict[str, p
         for yritys in range(3):  # Yahoo hylkää välillä pyyntöjä -> yritetään uudelleen
             try:
                 raaka = yf.download(era, start=alku, auto_adjust=True, progress=False,
-                                    group_by="ticker", threads=True)
+                                    group_by="ticker", threads=saikeet)
             except Exception as e:  # noqa: BLE001
                 print(f"  ! haku epäonnistui ({e}), yritetään uudelleen")
                 raaka = None
@@ -143,7 +143,17 @@ def _lataa_yahoo(tickerit: list[str], alku: str, cache_dir: Path) -> dict[str, p
 def lataa_paneeli(tickerit: list[str], alku: str, cache_dir: str | Path = "data") -> Paneeli:
     cache_dir = Path(cache_dir)
     tarvittavat_fx = sorted({valuutta(t) for t in tickerit} - {"EUR"})
-    fx_data = _lataa_yahoo([FX_TUNNUS[v] for v in tarvittavat_fx], alku, cache_dir)
+    # Vaihtokurssit haetaan ilman rinnakkaisia hakuja ja puuttuvat yritetään uudelleen: jos esim. EUR/USD
+    # puuttuu, kaikki USA:n osakkeet putoavat pois ja ajo keskeytyy (30.11.2026: "database is locked")
+    fx_data = {}
+    for yritys in range(4):
+        puuttuu = [FX_TUNNUS[v] for v in tarvittavat_fx if FX_TUNNUS[v] not in fx_data]
+        if not puuttuu:
+            break
+        if yritys:
+            print(f"  ! vaihtokurssit puuttuvat ({', '.join(puuttuu)}), yritetään uudelleen")
+            time.sleep(5 * yritys)
+        fx_data.update(_lataa_yahoo(puuttuu, alku, cache_dir, saikeet=False))
     fx = {v: fx_data[FX_TUNNUS[v]]["Close"] for v in tarvittavat_fx if FX_TUNNUS[v] in fx_data}
     if "DKK" in tarvittavat_fx and "DKK" not in fx:
         fx["DKK"] = pd.Series(7.46, index=pd.bdate_range(alku, pd.Timestamp.today()))  # kruunu on sidottu euroon
@@ -178,6 +188,14 @@ def lataa_paneeli(tickerit: list[str], alku: str, cache_dir: str | Path = "data"
 
 def _kokoa(avaus: dict, paatos: dict, vaihto: dict, puuttuvat=None, matala=None) -> Paneeli:
     p = pd.DataFrame(paatos).sort_index()
+    # Yahoo jättää eurooppalaisten osakkeiden edellisen päivän hinnat aamulla tyhjiksi (vaihto on, hinnat
+    # puuttuvat). Jos viimeiseltä päivältä puuttuu yli puolet ei-USA-osakkeiden kursseista, päivä jätetään
+    # odottamaan, ettei sitä käsitellä vanhoilla (eteenpäin täytetyillä) kursseilla.
+    eu = [t for t in p.columns if valuutta(t) != "USD"]
+    if len(p) > 1 and eu and p[eu].iloc[-1].notna().mean() < 0.5:
+        print(f"  ! {p.index[-1].date()}: kurssit puuttuvat {p[eu].iloc[-1].isna().mean():.0%}:lta "
+              "Euroopan osakkeista – päivä käsitellään myöhemmin")
+        p = p.iloc[:-1]
     a = pd.DataFrame(avaus).reindex(p.index)
     v = pd.DataFrame(vaihto).reindex(p.index)
     # Päätöskurssi viedään eteenpäin enintään 5 päivää (pyhäpäivät eri pörsseissä).
