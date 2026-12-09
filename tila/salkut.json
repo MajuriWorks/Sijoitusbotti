@@ -513,7 +513,19 @@
      "viite_kurssi": 49.47190226960701
     }
    },
-   "odottavat": [],
+   "odottavat": [
+    {
+     "ticker": "DANSKE.CO",
+     "suunta": "MYY",
+     "summa": 0.0,
+     "kpl": 9,
+     "syy": "AAMUTARKISTUS: vakava uutinen yöllä: Hansa Biopharma plunges after Danske Bank cuts recommendation",
+     "annettu": "2026-12-08",
+     "rajahinta": 0.0,
+     "odotettu": 0.0,
+     "voimassa": 3
+    }
+   ],
    "kaupat": [
     {
      "paiva": "2026-11-16",
