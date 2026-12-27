@@ -47,6 +47,8 @@ asiantuntija: **vastaa suomeksi, selkokielellä**, tee hyviksi todetut ratkaisut
   `python paivittainen.py --testidata --testi-asti 2026-09-01 && python paivittainen.py --testidata`
 - Oikealla datalla (vaatii verkon): `python historiatesti.py --vertaa-kulut` (lisäksi `--versio v3` ajaa
   lukitun version; oletus on `botti/`-kansion koodi). Historiatestissä ei ole uutisia.
+- Uutissignaalien ennustearvo: `python signaalimittari.py v4 v5` (vain lukee arkistoa, ei verkkoa). Mittaa uutismuutokset tällä.
+- Strategiamuutos testataan usealla aloituspäivällä (esim. 16 kahden vuoden jaksoa), ei yhdellä: tulokset riippuvat sattumasta.
 - Älä koskaan aja testejä repon juuressa ilman `git checkout -- tila arkisto docs` -palautusta.
 
 ## Muistettavaa

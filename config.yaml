@@ -202,6 +202,25 @@ botit:
     pohja: lyhyt
     nimi: Lyhyt
     aloita: alusta
+  # v5 (28.12.2026): v4 + analyytikkosuositukset kohdeyhtiölle ja suunta säännöillä + Pitkän käteinen heti töihin
+  lyhyt_v5:
+    kaytossa: true
+    versio: v5
+    pohja: lyhyt
+    nimi: Lyhyt
+    aloita: alusta
+  pitka_v5:
+    kaytossa: true
+    versio: v5
+    pohja: pitka
+    nimi: Pitkä
+    aloita: alusta
+  yhdistelma_v5:
+    kaytossa: true
+    versio: v5
+    pohja: yhdistelma
+    nimi: Yhdistelmä
+    aloita: alusta
   # Uusi versio lisätään RINNALLE näin (vanha jatkaa ennallaan):
   # lyhyt_v2:
   #   kaytossa: true
@@ -225,6 +244,10 @@ versiot:
   v4:
     lukittu: "2026-11-27"
     muutos: "v3 + Lyhyt keskittää rahan myös, kun yksi osake maksaa enemmän kuin puolikas raha (Genmab jäi ostamatta)"
+
+  v5:
+    lukittu: "2026-12-28"
+    muutos: "v4 + analyytikkosuositus kohdistuu kohdeyhtiöön eikä pankkiin, suunta (nosto/lasku) luetaan säännöillä, Pitkä sijoittaa kesken kuun vapautuneen rahan heti"
 
 # ---------------- Uutiset, foorumit ja maailma ----------------
 uutiset:
