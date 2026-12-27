@@ -5,6 +5,13 @@ vanhojen versioiden päätöksiä), **[korjaus]** = virheen korjaus.
 
 ---
 
+## 28.12.2026 – v5: suositukset oikeaan yhtiöön ja käteinen töihin
+- **[v5]** Analyytikkosuositus kohdistuu yhtiöön, jota suositus koskee, ei suosituksen antajaan. *Syy: Pitkä teema v2 myi Danske Bankin otsikosta "Hansa Biopharma plunges after Danske Bank cuts recommendation". Vastaavia vääriä osumia oli arkistossa noin 850.*
+- **[v5]** Suosituksen suunta (nosto/lasku) luetaan säännöillä. *Syy: kielimalli luki suunnan väärin 17 %:ssa selvistä tapauksista, esim. "Inderes cuts Evli to Reduce" → myönteinen.*
+- **[v5]** Pitkä sijoittaa kesken kuukauden vapautuneen rahan heti. *16 kahden vuoden historiajaksolla parempi 11:ssä, huonompi 4:ssä. Yhdistelmällä ei hyötyä (6 vs. 9), joten sitä ei muutettu.*
+- **[v5]** [korjaus] Myynnin oikea syy näkyy raportissa. *Aiemmin syy saattoi korvautua ostoperustelulla, jolloin myynti näytti oudolta.*
+- **[infra]** `signaalimittari.py` mittaa, ennustavatko uutissignaalit kurssia. *Ensimmäinen tulos (6 viikkoa): heikosti oikeaan suuntaan, v3/v4 parempi kuin v1. v5:n suosituskorjaus ei vielä näy parannuksena. Analyytikkosignaalissa ei näy ennustearvoa.*
+
 ## 1.12.2026 – korjaus: ilta-ajo 30.11. epäonnistui
 - [korjaus] Yahoo ei palauttanut dollarin vaihtokurssia (hetkellinen virhe "database is locked"), joten kaikki 504 USA:n osaketta putosivat pois ja ajo keskeytyi turvasäännön takia (kursseja alle puolelle). Vaihtokurssit haetaan nyt yksitellen ja epäonnistuessa uudelleen.
 - [korjaus] Yahoo jättää eurooppalaisten osakkeiden edellisen päivän hinnat aamulla tyhjiksi. Jos viimeiseltä päivältä puuttuu kurssi yli puolelta Euroopan osakkeista, päivä jätetään odottamaan, ettei sitä käsitellä vanhoilla kursseilla. Ilta-ajoissa hinnat ovat olleet oikein (tarkistettu arkistosta).
